@@ -76,6 +76,11 @@ body
     background:rgb(0, 20, 50);
 }
 
+.hkn
+{
+  background:rgb(30, 50, 100);
+}
+
 img
 {
     margin:0 auto;
@@ -131,79 +136,6 @@ ol
     height: 26.25rem;
 }
 
-@media screen and (max-width: 767px) {
-  .menu, .menu_h
-  {
-    display: none;
-  }
-
-  .youtube
-  {
-    width: 15.05rem;
-    height: 8.75rem;
-  }
-
-  summary
-  {
-    margin: 2%;
-    max-width: 100%;
-    height: auto;
-  }
-  .menu_s
-  {
-    width: 100%;
-    height: 10%;
-    max-width: 100%;
-    background-color: rgba(0, 100, 250, 0.85);
-    padding-top: 0.7%;
-    box-sizing: border-box;
-    position: fixed;
-    top:0;
-    left:0;
-    margin:0 auto;
-    text-decoration: underline;
-  }
-  .menu_s_h
-  {
-    width: 100%;
-    height: 10%;
-    max-width: 100%;
-    background-color: rgba(250, 225, 0, 0.85);
-    padding-top: 0.7%;
-    box-sizing: border-box;
-    position: fixed;
-    top:0;
-    left:0;
-    margin:0 auto;
-    text-decoration: underline;
-  }
-  #menu_bg
-  {
-    background-color: rgba(0, 20, 50, 0.9);
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-  }
-  h1
-  {
-    padding-top: 14%;
-    max-width: 100%;
-    height: auto;
-  }
-
-  button
-  {
-    border:none;
-    background: transparent;
-    text-decoration: underline;
-    font-weight: 200;
-    color:aliceblue;
-    font-size: 1.1rem;
-    padding-bottom: 2.5%;
-    padding-top: 2.5%;
-    height: auto;
-  }
-}
 
 .menuli
 {
@@ -342,30 +274,6 @@ figure {
   margin-left: 16px;
 }
 
-@media screen and (max-width: 767px) {
-  .Discographybox
-  {
-    flex-wrap: wrap;
-  }
-  .box
-  {
-    text-align: center;
-    width: 40%;
-  }
-  .meicon
-  {
-    width: 80%;
-  }
-  audio
-  {
-    width: 100%;
-  }
-  hr
-  {
-    width: 100%;
-  }
-}
-
 .nonmargin
 {
     margin:0 auto;
@@ -400,4 +308,147 @@ figure {
   background-position: center center;
   background-color: rgb(0, 0, 0);;
 
+}
+
+.box10
+{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 70%;
+  border: groove medium rgb(100,100,250);
+  border-radius: 10px;
+  box-sizing: border-box;
+  margin: 0 auto;
+  margin-top: 5%;
+}
+
+.youtube2
+{
+    width: 30.0000rem;
+    height: 16.8756rem;
+}
+
+.rightbox
+{
+  flex:1;
+}
+
+.tatebox
+{
+  flex-direction: column;
+}
+
+#daikikyu, #purelude, #tukuyo, #gensocho5
+{
+  scroll-margin-top: 15rem;
+}
+
+
+
+@media screen and (max-width: 767px)
+{
+
+  .box10
+  {
+    width: 95%;
+    flex-direction: column;
+  }
+  .youtube2, .youtube
+  {
+    width: 20.0000rem;
+    height: 11.2504rem;
+  }
+  .Discographybox
+  {
+    flex-wrap: wrap;
+  }
+  .box
+  {
+    text-align: center;
+    width: 40%;
+  }
+
+  .box2, .box2_h
+  {
+    width: 95%;
+  }
+
+  .meicon
+  {
+    width: 80%;
+  }
+  audio
+  {
+    width: 100%;
+  }
+  hr
+  {
+    width: 100%;
+  }
+  .menu, .menu_h
+  {
+    display: none;
+  }
+
+  summary
+  {
+    margin: 2%;
+    max-width: 100%;
+    height: auto;
+  }
+  .menu_s
+  {
+    width: 100%;
+    height: 10%;
+    max-width: 100%;
+    background-color: rgba(0, 100, 250, 0.85);
+    padding-top: 0.7%;
+    box-sizing: border-box;
+    position: fixed;
+    top:0;
+    left:0;
+    margin:0 auto;
+    text-decoration: underline;
+  }
+  .menu_s_h
+  {
+    width: 100%;
+    height: 10%;
+    max-width: 100%;
+    background-color: rgba(250, 225, 0, 0.85);
+    padding-top: 0.7%;
+    box-sizing: border-box;
+    position: fixed;
+    top:0;
+    left:0;
+    margin:0 auto;
+    text-decoration: underline;
+  }
+  #menu_bg
+  {
+    background-color: rgba(0, 20, 50, 0.9);
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+  }
+  h1
+  {
+    padding-top: 14%;
+    max-width: 100%;
+    height: auto;
+  }
+
+  button
+  {
+    border:none;
+    background: transparent;
+    text-decoration: underline;
+    font-weight: 200;
+    color:aliceblue;
+    font-size: 1.1rem;
+    padding-bottom: 2.5%;
+    padding-top: 2.5%;
+    height: auto;
+  }
 }
