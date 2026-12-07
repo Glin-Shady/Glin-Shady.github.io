@@ -348,7 +348,10 @@ figure {
 
 @media screen and (max-width: 767px)
 {
-
+  .pblog
+  {
+    width: 95%;
+  }
   .box10
   {
     width: 95%;
