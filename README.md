@@ -1,3 +1,3 @@
-「東川西」の公式サイトのソースコードです。
+「GlinYossyy」の公式サイトのソースコードです。
 
-【東川西 公式サイト】https://glin-shady.github.io/
+【GlinYossyy 公式サイト】https://glin-shady.github.io/
