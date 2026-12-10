@@ -109,12 +109,6 @@ hr
     margin-top:3%;
 }
 
-article
-{
-  padding-left: 7.5%;
-  padding-right: 7.5%;
-}
-
 .tenten
 {
   list-style-type: inside;
@@ -131,6 +125,13 @@ main
   padding-left: 7.5%;
   padding-right: 7.5%;
 }
+
+article
+{
+  padding-left: 7.5%;
+  padding-right: 7.5%;
+}
+
 
 body {
     background-color: #101521;
@@ -523,6 +524,18 @@ figure {
 
 @media screen and (max-width: 767px)
 {
+
+  main
+  {
+  padding-left: 0.5%;
+  padding-right: 0.5%;
+  }
+
+  article
+  {
+  padding-left: 0.5%;
+  padding-right: 0.5%;
+  }
   .pblog
   {
     width: 95%;
