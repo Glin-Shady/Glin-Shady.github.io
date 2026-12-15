@@ -720,7 +720,7 @@
   // ============================================================
   const BGM_SOURCES = {
     battle: "bgm/" + encodeURIComponent("対不世ノ王 ／ Glin1002.mp3"),
-    boss1:  "bgm/" + encodeURIComponent("..mp3"),
+    boss1:  "bgm/" + encodeURIComponent("artemis.mp3"),
     boss2:  "bgm/" + encodeURIComponent("Garage-BANG_.mp3"),
     boss3a: "bgm/" + encodeURIComponent("最終独想曲-Checkmate-to-You.mp3"),
     boss3b: "bgm/" + encodeURIComponent("轟王の行進 ／ famol64.mp3"),
@@ -10188,70 +10188,84 @@
   bindStageSkip("btnSkipStage4", 3);
 
   // ============================================================
-  // 12. スマホ用タッチコントローラー（仮想スティック・SHOT・AUTO）
+  // 12. スマホ用タッチコントローラー（大きい連動型十字キー・SHOT・AUTO）
   // ============================================================
-  const touchStickArea = document.getElementById("touchStickArea");
-  const touchStickKnob = document.getElementById("touchStickKnob");
+  const touchDpad = document.getElementById("touchDpad");
+  const dpadUpEl = document.getElementById("dpadUp");
+  const dpadDownEl = document.getElementById("dpadDown");
+  const dpadLeftEl = document.getElementById("dpadLeft");
+  const dpadRightEl = document.getElementById("dpadRight");
   const btnTouchFire = document.getElementById("btnTouchFire");
   const btnTouchAuto = document.getElementById("btnTouchAuto");
 
-  if (touchStickArea && touchStickKnob) {
-    let stickPointerId = null;
-    const maxRadius = 34;
+  if (touchDpad) {
+    let dpadPointerId = null;
 
-    const resetStick = () => {
-      stickPointerId = null;
+    const setDpadVisual = (lx, ly) => {
+      if (dpadLeftEl) dpadLeftEl.classList.toggle("active", lx < 0);
+      if (dpadRightEl) dpadRightEl.classList.toggle("active", lx > 0);
+      if (dpadUpEl) dpadUpEl.classList.toggle("active", ly < 0);
+      if (dpadDownEl) dpadDownEl.classList.toggle("active", ly > 0);
+    };
+
+    const resetDpad = () => {
+      dpadPointerId = null;
       input.stickX = 0;
       input.stickY = 0;
-      touchStickKnob.style.transform = "translate(0px, 0px)";
+      setDpadVisual(0, 0);
     };
 
-    const updateStickFromEvent = (e) => {
-      const rect = touchStickArea.getBoundingClientRect();
+    const updateDpadFromEvent = (e) => {
+      const rect = touchDpad.getBoundingClientRect();
       const cx = rect.left + rect.width / 2;
       const cy = rect.top + rect.height / 2;
-      let dx = e.clientX - cx;
-      let dy = e.clientY - cy;
+      const dx = e.clientX - cx;
+      const dy = e.clientY - cy;
       const dist = Math.hypot(dx, dy);
-      if (dist > maxRadius) {
-        dx = (dx / dist) * maxRadius;
-        dy = (dy / dist) * maxRadius;
+      if (dist < 10) {
+        input.stickX = 0;
+        input.stickY = 0;
+        setDpadVisual(0, 0);
+        return;
       }
-      touchStickKnob.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
-      const normX = dx / maxRadius;
-      const normY = dy / maxRadius;
-      const deadzone = 0.12;
-      input.stickX = Math.abs(normX) < deadzone ? 0 : normX;
-      input.stickY = Math.abs(normY) < deadzone ? 0 : normY;
+      // 長押しスライド連動：8方向へスムーズに切り替わり、斜め入力も自然に正規化
+      const nx = dx / dist;
+      const ny = dy / dist;
+      const axisThreshold = 0.36;
+      const dirX = nx < -axisThreshold ? -1 : nx > axisThreshold ? 1 : 0;
+      const dirY = ny < -axisThreshold ? -1 : ny > axisThreshold ? 1 : 0;
+      input.stickX = dirX;
+      input.stickY = dirY;
+      setDpadVisual(dirX, dirY);
     };
 
-    touchStickArea.addEventListener("pointerdown", (e) => {
+    touchDpad.addEventListener("pointerdown", (e) => {
       e.preventDefault();
       e.stopPropagation();
       sound.ensureContext();
-      if (stickPointerId !== null) return;
-      stickPointerId = e.pointerId;
+      if (dpadPointerId !== null) return;
+      dpadPointerId = e.pointerId;
       try {
-        touchStickArea.setPointerCapture(e.pointerId);
+        touchDpad.setPointerCapture(e.pointerId);
       } catch (_) {}
-      updateStickFromEvent(e);
+      updateDpadFromEvent(e);
     });
 
-    touchStickArea.addEventListener("pointermove", (e) => {
-      if (e.pointerId !== stickPointerId) return;
+    touchDpad.addEventListener("pointermove", (e) => {
+      if (e.pointerId !== dpadPointerId) return;
       e.preventDefault();
-      updateStickFromEvent(e);
+      updateDpadFromEvent(e);
     });
 
-    touchStickArea.addEventListener("pointerup", (e) => {
-      if (e.pointerId !== stickPointerId) return;
+    touchDpad.addEventListener("pointerup", (e) => {
+      if (e.pointerId !== dpadPointerId) return;
       e.preventDefault();
-      resetStick();
+      resetDpad();
     });
 
-    touchStickArea.addEventListener("pointercancel", (e) => {
-      if (e.pointerId !== stickPointerId) return;
-      resetStick();
+    touchDpad.addEventListener("pointercancel", (e) => {
+      if (e.pointerId !== dpadPointerId) return;
+      resetDpad();
     });
   }
 

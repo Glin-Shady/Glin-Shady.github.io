@@ -638,64 +638,90 @@ kbd {
   -webkit-tap-highlight-color: transparent;
 }
 
-.touch-stick-area {
+/* 大きい連動型十字キー（長押しスライドでスムーズに上下左右・斜め移動） */
+.touch-dpad {
   position: relative;
-  width: 116px;
-  height: 116px;
+  width: 148px;
+  height: 148px;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
   touch-action: none;
   flex-shrink: 0;
+  cursor: pointer;
 }
 
-.touch-stick-base {
+.dpad-cross {
   position: relative;
-  width: 96px;
-  height: 96px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(38, 60, 108, 0.85) 0%, rgba(14, 22, 42, 0.96) 72%);
-  border: 2.5px solid #3cbcfc;
-  box-shadow: inset 0 0 16px rgba(60, 188, 252, 0.28), 0 4px 16px rgba(0, 0, 0, 0.6);
+  width: 140px;
+  height: 140px;
+  pointer-events: none;
+}
+
+.dpad-arm {
+  position: absolute;
   display: flex;
   align-items: center;
   justify-content: center;
+  background: linear-gradient(180deg, #273352 0%, #172038 100%);
+  border: 2px solid #4c6294;
+  color: #a5f3fc;
+  font-size: 1.05rem;
+  font-weight: 900;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 4px 12px rgba(0, 0, 0, 0.55);
+  transition: background-color 0.05s, border-color 0.05s, color 0.05s, box-shadow 0.05s;
 }
 
-.stick-dir {
+.dpad-up {
+  top: 0;
+  left: 46px;
+  width: 48px;
+  height: 50px;
+  border-bottom: none;
+  border-radius: 10px 10px 0 0;
+}
+
+.dpad-down {
+  bottom: 0;
+  left: 46px;
+  width: 48px;
+  height: 50px;
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+}
+
+.dpad-left {
+  left: 0;
+  top: 46px;
+  width: 50px;
+  height: 48px;
+  border-right: none;
+  border-radius: 10px 0 0 10px;
+}
+
+.dpad-right {
+  right: 0;
+  top: 46px;
+  width: 50px;
+  height: 48px;
+  border-left: none;
+  border-radius: 0 10px 10px 0;
+}
+
+.dpad-center {
   position: absolute;
-  font-size: 0.58rem;
-  color: rgba(165, 243, 252, 0.55);
-  pointer-events: none;
-  line-height: 1;
-}
-.stick-dir.dir-up { top: 6px; left: 50%; transform: translateX(-50%); }
-.stick-dir.dir-down { bottom: 6px; left: 50%; transform: translateX(-50%); }
-.stick-dir.dir-left { left: 7px; top: 50%; transform: translateY(-50%); }
-.stick-dir.dir-right { right: 7px; top: 50%; transform: translateY(-50%); }
-
-.touch-stick-knob {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #e0faff, #3cbcfc 55%, #0284c7 100%);
-  border: 2.5px solid #fcfcfc;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.7);
-  pointer-events: none;
-  transform: translate(0px, 0px);
-  will-change: transform;
-  z-index: 2;
+  top: 46px;
+  left: 46px;
+  width: 48px;
+  height: 48px;
+  background: radial-gradient(circle, #141c32 35%, #1d2846 100%);
 }
 
-.touch-label {
-  margin-top: 3px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.66rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  color: #94a3b8;
-  pointer-events: none;
+.dpad-arm.active {
+  background: linear-gradient(180deg, #3cbcfc 0%, #0284c7 100%);
+  border-color: #ffffff;
+  color: #ffffff;
+  box-shadow: 0 0 16px rgba(60, 188, 252, 0.8);
 }
 
 .touch-action-group {
@@ -805,7 +831,7 @@ kbd {
   .stage-column {
     order: 1;
     flex-shrink: 0;
-    width: min(100%, 520px, calc((100dvh - 280px) * 256 / 240));
+    width: min(100%, 520px, calc((100dvh - 305px) * 256 / 240));
     min-width: 0;
     gap: 2px;
   }
@@ -1048,19 +1074,40 @@ kbd {
     pointer-events: none;
   }
 
-  .touch-stick-area,
+  .touch-dpad,
   .touch-action-group {
     pointer-events: auto;
   }
 
-  .touch-stick-area {
-    width: 112px;
-    height: 112px;
+  .touch-dpad {
+    width: 132px;
+    height: 132px;
   }
 
-  .touch-stick-base {
-    width: 92px;
-    height: 92px;
+  .dpad-cross {
+    width: 126px;
+    height: 126px;
+  }
+
+  .dpad-up,
+  .dpad-down {
+    left: 41px;
+    width: 44px;
+    height: 45px;
+  }
+
+  .dpad-left,
+  .dpad-right {
+    top: 41px;
+    width: 45px;
+    height: 44px;
+  }
+
+  .dpad-center {
+    top: 41px;
+    left: 41px;
+    width: 44px;
+    height: 44px;
   }
 
   .touch-fire-btn {

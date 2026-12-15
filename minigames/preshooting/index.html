@@ -98,15 +98,14 @@
       </aside>
 
       <div id="touchControls" class="touch-controls" aria-label="スマホ操作パッド">
-        <div id="touchStickArea" class="touch-stick-area">
-          <div class="touch-stick-base">
-            <span class="stick-dir dir-up">▲</span>
-            <span class="stick-dir dir-down">▼</span>
-            <span class="stick-dir dir-left">◀</span>
-            <span class="stick-dir dir-right">▶</span>
-            <div id="touchStickKnob" class="touch-stick-knob"></div>
+        <div id="touchDpad" class="touch-dpad" aria-label="十字キー">
+          <div class="dpad-cross">
+            <div id="dpadUp" class="dpad-arm dpad-up">▲</div>
+            <div id="dpadDown" class="dpad-arm dpad-down">▼</div>
+            <div id="dpadLeft" class="dpad-arm dpad-left">◀</div>
+            <div id="dpadRight" class="dpad-arm dpad-right">▶</div>
+            <div class="dpad-center"></div>
           </div>
-          <span class="touch-label">MOVE</span>
         </div>
         <div class="touch-action-group">
           <button id="btnTouchAuto" type="button" class="touch-sub-btn">AUTO: OFF</button>
@@ -123,7 +122,7 @@
           <li><kbd>Enter</kbd> または <strong>左クリック</strong>：ショット（フルオート連続15発 → 0.5秒クールダウン）</li>
           <li><kbd>Space</kbd> / <kbd>F</kbd> / <strong>右クリック</strong>：セリフ送り（戦闘前・撃破後はキー送り、戦闘中は自動消去）</li>
           <li><kbd>P</kbd> / <kbd>Esc</kbd>：一時停止（ポーズ中に <kbd>R</kbd> キーでリトライ）</li>
-          <li><strong>スマホ操作</strong>：左スティックまたは画面ドラッグで移動 ／ 右の <strong>SHOT</strong>・<strong>AUTO</strong> ボタンで射撃 ／ 画面タップでセリフ送り</li>
+          <li><strong>スマホ操作</strong>：左の大きい十字キー（長押しスライド連動）または画面ドラッグで移動 ／ 右の <strong>SHOT</strong>・<strong>AUTO</strong> ボタンで射撃 ／ 画面タップでセリフ送り</li>
         </ul>
       </div>
     </section>
