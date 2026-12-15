@@ -139,7 +139,7 @@
       topEnemyHp: 1,
       botEnemyHp: 1,
       clearBonus: 500,
-      lifeReward: 3, // ステージ1ボス撃破で残機 +3
+      lifeReward: 1, // ステージ1ボス撃破で残機 +1
       bossId: "seraph",
     },
     {
@@ -162,7 +162,7 @@
       topEnemyHp: 1,
       botEnemyHp: 1,
       clearBonus: 1500,
-      lifeReward: 3, // ステージ終了ごとに残機 +3
+      lifeReward: 1, // ステージ終了ごとに残機 +1
       bossId: "garageBang",
     },
     {
@@ -185,7 +185,7 @@
       topEnemyHp: 1,
       botEnemyHp: 1,
       clearBonus: 5000,
-      lifeReward: 5, // 胸肉撃破後、最終決戦へ向けて残機 +5 回復！
+      lifeReward: 2, // 胸肉撃破後、ムネアメ戦へ向けて残機 +2 回復！
       bossId: "muneKing",
     },
     {
