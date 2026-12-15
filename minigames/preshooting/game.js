@@ -3057,13 +3057,16 @@
     boss.beamLock = false;
     boss.centerLock = false;
     boss.invulnAction = false;
+    let cd;
     if (restSec !== null) {
-      boss.cooldown = restSec;
+      cd = restSec;
     } else if ((boss.id === "muneKing" || boss.id === "eclipseKing") && boss.phase === 3) {
-      boss.cooldown = boss.cfg.phase3Cooldown || boss.cfg.patternCooldown;
+      cd = boss.cfg.phase3Cooldown || boss.cfg.patternCooldown;
     } else {
-      boss.cooldown = boss.cfg.patternCooldown;
+      cd = boss.cfg.patternCooldown;
     }
+    // ダゴラ・ムネアは攻撃頻度を1.3倍（クールダウンを1/1.3倍）へ強化！
+    boss.cooldown = boss.isGodForm ? cd / 1.3 : cd;
   }
 
   function updateSeraphAttacks(boss, cx, cy, aimAngle) {
@@ -4881,10 +4884,10 @@
           boss.invulnAction = false;
           boss.phase3EventDone = true;
           state.worldAccel = 0;
-          // ameyと胸肉が加勢 → くりん機体覚醒（白発光・弾速2倍・フルオート30発・幅広発光50ダメージ弾・残機100！）
+          // ameyと胸肉が加勢 → くりん機体覚醒（白発光・弾速2倍・フルオート30発・幅広発光50ダメージ弾・残機10！）
           state.player.awakened = true;
           state.infiniteLives = false;
-          state.lives = 100;
+          state.lives = 10;
           state.player.overheatTimer = 0;
           state.player.burstCount = 0;
           state.player.invincibleTimer = 2.0;
@@ -4920,7 +4923,7 @@
               },
               {
                 speaker: "AWAKENING",
-                text: "くりんが覚醒した。残基が100になった。",
+                text: "くりんが覚醒した。残基が10になった。",
                 color: PALETTE.white,
               },
             ],
@@ -6097,11 +6100,12 @@
       boss.x = Math.max(minBx, Math.min(maxBx, boss.x + boss.dashVx * dt));
       boss.y = Math.max(minBy, Math.min(maxBy, boss.y + boss.dashVy * dt));
     } else {
+      const godMoveMul = boss.isGodForm ? 1.2 : 1.0;
       boss.dashCooldown -= dt;
       if (boss.dashCooldown <= 0 && !boss.ultimateCharging) {
         boss.dashCooldown =
           boss.id === "eclipseKing"
-            ? 4.2 + Math.random() * 2.2
+            ? (4.2 + Math.random() * 2.2) / godMoveMul
             : boss.id === "muneKing"
               ? 4.4 + Math.random() * 2.4
               : 5.2 + Math.random() * 3.0;
@@ -6115,9 +6119,9 @@
             : boss.id === "muneKing"
               ? 255
               : boss.id === "eclipseKing"
-                ? 260
+                ? 260 * godMoveMul
                 : 270);
-        boss.dashVy = (Math.random() - 0.5) * 70;
+        boss.dashVy = (Math.random() - 0.5) * 70 * godMoveMul;
         sound.dashWhoosh();
       } else {
         const baseSpdX =
@@ -6136,7 +6140,7 @@
               : boss.id === "eclipseKing"
                 ? 24
                 : 46;
-        const phaseMul = boss.phase === 1 ? 1.0 : boss.phase === 2 ? 1.2 : 1.35;
+        const phaseMul = (boss.phase === 1 ? 1.0 : boss.phase === 2 ? 1.2 : 1.35) * godMoveMul;
         const nt = boss.elapsed * 0.42 * phaseMul;
         const nx =
           state.noise.noise2D(boss.seedX, nt) * 0.75 +
