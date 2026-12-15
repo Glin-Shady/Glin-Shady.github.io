@@ -6,12 +6,16 @@ body {
   margin: 0;
   padding: 0;
   min-height: 100vh;
+  min-height: 100dvh;
   background-color: #0e1018;
   color: #eef2ff;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
   -webkit-font-smoothing: antialiased;
   user-select: none;
   -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  overscroll-behavior: none;
+  touch-action: manipulation;
 }
 
 .container {
@@ -627,38 +631,322 @@ kbd {
   color: #f1f5f9;
 }
 
-/* 横幅が狭いウィンドウ（分割表示など）では上下レイアウト＋1画面収まり自動調整 */
-@media (max-width: 959px) {
+/* スマホ専用タッチ操作パッド（PCでは非表示） */
+.touch-controls {
+  display: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.touch-stick-area {
+  position: relative;
+  width: 124px;
+  height: 124px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+}
+
+.touch-stick-base {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(30, 44, 78, 0.72) 0%, rgba(12, 18, 34, 0.92) 72%);
+  border: 2px solid rgba(60, 188, 252, 0.58);
+  box-shadow: inset 0 0 14px rgba(60, 188, 252, 0.18), 0 4px 14px rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.touch-stick-knob {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #a5f3fc, #3cbcfc 55%, #0284c7 100%);
+  border: 2px solid #fcfcfc;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+  transform: translate(0px, 0px);
+  will-change: transform;
+}
+
+.touch-label {
+  margin-top: 3px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #64748b;
+  pointer-events: none;
+}
+
+.touch-action-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  touch-action: none;
+}
+
+.touch-sub-btn {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(16, 22, 40, 0.95);
+  color: #94a3b8;
+  border: 1.5px solid #394466;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.touch-sub-btn.active {
+  background: rgba(8, 42, 22, 0.95);
+  color: #7dff7d;
+  border-color: #00e800;
+  box-shadow: 0 0 10px rgba(0, 232, 0, 0.35);
+}
+
+.touch-fire-btn {
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.96rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #fff7ed;
+  background: radial-gradient(circle at 35% 30%, #fca044, #f83800 68%, #991b1b 100%);
+  border: 2.5px solid #fde047;
+  box-shadow: 0 4px 16px rgba(248, 56, 0, 0.45);
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.06s, filter 0.08s;
+}
+
+.touch-fire-btn.pressed {
+  transform: scale(0.93);
+  filter: brightness(1.18);
+  box-shadow: 0 0 20px rgba(252, 160, 68, 0.75);
+}
+
+/* スマホ・タブレット縦持ち＆狭幅レイアウト（1画面に収まる最適化＋タッチ操作パッド表示） */
+@media (max-width: 959px), (hover: none) and (pointer: coarse) {
+  .container {
+    padding: 4px 6px calc(6px + env(safe-area-inset-bottom));
+    gap: 4px;
+    min-height: 100dvh;
+  }
+
+  .header {
+    gap: 4px;
+  }
+
+  .title {
+    font-size: 0.95rem;
+    gap: 6px;
+  }
+
+  .toolbar {
+    gap: 4px;
+  }
+
+  .tool-btn {
+    font-size: 0.7rem;
+    padding: 4px 7px;
+  }
+
+  .volume-control {
+    font-size: 0.68rem;
+    padding: 3px 6px;
+    gap: 4px;
+  }
+
+  .volume-control input[type="range"] {
+    width: 48px;
+  }
+
   .cabinet {
     display: flex;
-    flex-direction: column-reverse;
+    flex-direction: column;
     align-items: center;
-    gap: 8px;
-    padding: 10px;
+    gap: 6px;
+    padding: 6px 6px 8px;
+    flex: 1;
+    justify-content: space-between;
+  }
+
+  .stage-column {
+    order: 1;
+    width: min(100%, 540px, calc((100dvh - 280px) * 256 / 240));
+    min-width: 0;
+    gap: 3px;
+  }
+
+  .screen-frame {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .charge-banner {
+    padding: 3px 8px;
+  }
+
+  .charge-header {
+    font-size: 0.76rem;
+  }
+
+  .charge-clock {
+    font-size: 0.84rem;
+  }
+
+  .tower-count {
+    font-size: 0.76rem;
   }
 
   .side-panel {
+    order: 2;
     width: 100%;
-    max-width: 640px;
+    max-width: 540px;
     min-width: 0;
-    gap: 8px;
+    gap: 0;
   }
 
   .dialogue-dock {
-    min-height: 70px;
+    min-height: 52px;
+    margin: 0;
+  }
+
+  .dialogue-box {
+    padding: 6px 10px;
+  }
+
+  .dialogue-idle {
+    padding: 6px 10px;
+    gap: 2px;
+    font-size: 0.74rem;
+  }
+
+  .idle-hint {
+    font-size: 0.72rem;
+  }
+
+  .dialogue-speaker {
+    font-size: 0.82rem;
+  }
+
+  .dialogue-prompt {
+    font-size: 0.7rem;
+  }
+
+  .dialogue-text {
+    font-size: 0.86rem;
+    line-height: 1.38;
+  }
+
+  .center-dialogue-box {
+    padding: 9px 11px;
+    left: 3%;
+    right: 3%;
+  }
+
+  .skill-banner {
+    font-size: 0.94rem;
+    padding: 4px 12px;
+  }
+
+  .pause-menu {
+    width: min(210px, 72%);
+    gap: 8px;
+  }
+
+  .pause-btn {
+    font-size: 0.84rem;
+    padding: 8px 10px;
+  }
+
+  .title-stage-select {
+    gap: 5px;
+    bottom: 3%;
+  }
+
+  .stage-skip-btn {
+    font-size: 0.72rem;
+    padding: 7px 3px;
   }
 
   .side-controls {
     display: none;
   }
 
-  .stage-column {
-    width: min(100%, 640px, calc((100vh - 220px) * 256 / 240));
-    min-width: 0;
+  .touch-controls {
+    order: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 540px;
+    padding: 2px 12px 4px;
   }
 
-  .screen-frame {
+  .info-grid {
+    display: none;
+  }
+}
+
+/* スマホ横持ち（ランドスケープ）対応：左スティック・中央ゲーム画面・右ログ＆射撃ボタンの携帯機スタイル */
+@media (max-height: 520px) and (pointer: coarse) {
+  .container {
+    padding: 2px 6px;
+    gap: 2px;
+  }
+
+  .cabinet {
+    display: grid;
+    grid-template-columns: 136px minmax(0, 1fr) 150px;
+    grid-template-rows: auto 1fr;
+    align-items: center;
+    justify-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+  }
+
+  .stage-column {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    width: min(100%, calc((100dvh - 86px) * 256 / 240));
+  }
+
+  .side-panel {
+    grid-column: 3;
+    grid-row: 1;
     width: 100%;
-    min-width: 0;
+    align-self: start;
+  }
+
+  .dialogue-dock {
+    min-height: 44px;
+  }
+
+  .touch-controls {
+    display: contents;
+  }
+
+  .touch-stick-area {
+    grid-column: 1;
+    grid-row: 1 / 3;
+  }
+
+  .touch-action-group {
+    grid-column: 3;
+    grid-row: 2;
   }
 }

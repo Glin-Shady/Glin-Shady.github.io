@@ -1444,12 +1444,18 @@
     down: false,
     left: false,
     right: false,
+    stickX: 0,
+    stickY: 0,
+    dragDx: 0,
+    dragDy: 0,
     shootKey: false,
     shootMouse: false,
+    shootTouch: false,
+    autoFire: false,
   };
 
   function isShooting() {
-    return input.shootKey || input.shootMouse;
+    return input.shootKey || input.shootMouse || input.shootTouch || input.autoFire;
   }
 
   function saveHighScore() {
@@ -2203,6 +2209,9 @@
   function retryCurrentStage() {
     input.shootKey = false;
     input.shootMouse = false;
+    input.shootTouch = false;
+    input.dragDx = 0;
+    input.dragDy = 0;
     sound.ensureContext();
     startStage(state.stageIndex, true);
     syncTitleStageSelect();
@@ -2249,6 +2258,11 @@
     hideSkillBanner();
     input.shootKey = false;
     input.shootMouse = false;
+    input.shootTouch = false;
+    input.stickX = 0;
+    input.stickY = 0;
+    input.dragDx = 0;
+    input.dragDy = 0;
     if (stageTagEl) stageTagEl.textContent = "PROLOGUE";
     updateChargeHud();
     syncTitleStageSelect();
@@ -2575,14 +2589,22 @@
     if (input.up) dy -= 1;
     if (input.down) dy += 1;
 
-    if (dx !== 0 && dy !== 0) {
-      const inv = 1 / Math.SQRT2;
-      dx *= inv;
-      dy *= inv;
+    // キーボード入力がない場合はスマホ仮想スティックのアナログ方向を使用
+    if (dx === 0 && dy === 0 && (input.stickX !== 0 || input.stickY !== 0)) {
+      dx = input.stickX;
+      dy = input.stickY;
     }
 
-    state.player.x += dx * PLAYER_CONFIG.speed * dt;
-    state.player.y += dy * PLAYER_CONFIG.speed * dt;
+    const mag = Math.hypot(dx, dy);
+    if (mag > 1) {
+      dx /= mag;
+      dy /= mag;
+    }
+
+    state.player.x += dx * PLAYER_CONFIG.speed * dt + input.dragDx;
+    state.player.y += dy * PLAYER_CONFIG.speed * dt + input.dragDy;
+    input.dragDx = 0;
+    input.dragDy = 0;
 
     const minX = 0;
     const maxX = SCREEN_W - PLAYER_CONFIG.width;
@@ -9947,8 +9969,12 @@
     if (code === "Enter" || code === "NumpadEnter") input.shootKey = false;
   });
 
+  let canvasDragPointerId = null;
+  let canvasDragLastX = 0;
+  let canvasDragLastY = 0;
+
   window.addEventListener("pointerdown", (e) => {
-    if (e.target && e.target.closest("button, input, label")) return;
+    if (e.target && e.target.closest("button, input, label, .touch-controls")) return;
 
     // 右クリックでもセリフ送り可能
     if (e.button === 2) {
@@ -9960,12 +9986,12 @@
       return;
     }
 
-    if (e.button !== 0) return;
+    if (e.button !== 0 && e.pointerType === "mouse") return;
 
     sound.ensureContext();
     canvas.focus({ preventScroll: true });
 
-    // カットシーン中は左クリックでもセリフを進められる
+    // カットシーン中はタップ／左クリックでセリフを進められる
     if (
       (state.mode === "STORY_INTRO" ||
         state.mode === "BOSS_INTRO" ||
@@ -9987,7 +10013,32 @@
       return;
     }
 
+    if (e.pointerType === "touch") {
+      // スマホで画面を直接ドラッグしても自機を滑らかに移動＆射撃できる！
+      if (canvasDragPointerId === null && e.target && e.target.closest(".screen-frame")) {
+        canvasDragPointerId = e.pointerId;
+        canvasDragLastX = e.clientX;
+        canvasDragLastY = e.clientY;
+        input.shootMouse = true;
+      }
+      return;
+    }
+
     input.shootMouse = true;
+  });
+
+  window.addEventListener("pointermove", (e) => {
+    if (canvasDragPointerId !== null && e.pointerId === canvasDragPointerId) {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        const ddx = ((e.clientX - canvasDragLastX) / rect.width) * SCREEN_W * 1.18;
+        const ddy = ((e.clientY - canvasDragLastY) / rect.height) * SCREEN_H * 1.18;
+        input.dragDx += ddx;
+        input.dragDy += ddy;
+      }
+      canvasDragLastX = e.clientX;
+      canvasDragLastY = e.clientY;
+    }
   });
 
   if (screenFrameEl) {
@@ -9997,10 +10048,17 @@
   }
 
   window.addEventListener("pointerup", (e) => {
+    if (canvasDragPointerId !== null && e.pointerId === canvasDragPointerId) {
+      canvasDragPointerId = null;
+      input.shootMouse = false;
+    }
     if (e.button === 0) input.shootMouse = false;
   });
 
-  window.addEventListener("pointercancel", () => {
+  window.addEventListener("pointercancel", (e) => {
+    if (canvasDragPointerId !== null && e.pointerId === canvasDragPointerId) {
+      canvasDragPointerId = null;
+    }
     input.shootMouse = false;
   });
 
@@ -10009,8 +10067,14 @@
     input.down = false;
     input.left = false;
     input.right = false;
+    input.stickX = 0;
+    input.stickY = 0;
+    input.dragDx = 0;
+    input.dragDy = 0;
     input.shootKey = false;
     input.shootMouse = false;
+    input.shootTouch = false;
+    canvasDragPointerId = null;
   });
 
   // ツールバー操作
@@ -10122,4 +10186,135 @@
   bindStageSkip("btnSkipStage2", 1);
   bindStageSkip("btnSkipStage3", 2);
   bindStageSkip("btnSkipStage4", 3);
+
+  // ============================================================
+  // 12. スマホ用タッチコントローラー（仮想スティック・SHOT・AUTO）
+  // ============================================================
+  const touchStickArea = document.getElementById("touchStickArea");
+  const touchStickKnob = document.getElementById("touchStickKnob");
+  const btnTouchFire = document.getElementById("btnTouchFire");
+  const btnTouchAuto = document.getElementById("btnTouchAuto");
+
+  if (touchStickArea && touchStickKnob) {
+    let stickPointerId = null;
+    const maxRadius = 34;
+
+    const resetStick = () => {
+      stickPointerId = null;
+      input.stickX = 0;
+      input.stickY = 0;
+      touchStickKnob.style.transform = "translate(0px, 0px)";
+    };
+
+    const updateStickFromEvent = (e) => {
+      const rect = touchStickArea.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      let dx = e.clientX - cx;
+      let dy = e.clientY - cy;
+      const dist = Math.hypot(dx, dy);
+      if (dist > maxRadius) {
+        dx = (dx / dist) * maxRadius;
+        dy = (dy / dist) * maxRadius;
+      }
+      touchStickKnob.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+      const normX = dx / maxRadius;
+      const normY = dy / maxRadius;
+      const deadzone = 0.12;
+      input.stickX = Math.abs(normX) < deadzone ? 0 : normX;
+      input.stickY = Math.abs(normY) < deadzone ? 0 : normY;
+    };
+
+    touchStickArea.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      sound.ensureContext();
+      if (stickPointerId !== null) return;
+      stickPointerId = e.pointerId;
+      try {
+        touchStickArea.setPointerCapture(e.pointerId);
+      } catch (_) {}
+      updateStickFromEvent(e);
+    });
+
+    touchStickArea.addEventListener("pointermove", (e) => {
+      if (e.pointerId !== stickPointerId) return;
+      e.preventDefault();
+      updateStickFromEvent(e);
+    });
+
+    touchStickArea.addEventListener("pointerup", (e) => {
+      if (e.pointerId !== stickPointerId) return;
+      e.preventDefault();
+      resetStick();
+    });
+
+    touchStickArea.addEventListener("pointercancel", (e) => {
+      if (e.pointerId !== stickPointerId) return;
+      resetStick();
+    });
+  }
+
+  if (btnTouchFire) {
+    let firePointerId = null;
+
+    const releaseFire = () => {
+      firePointerId = null;
+      input.shootTouch = false;
+      btnTouchFire.classList.remove("pressed");
+    };
+
+    btnTouchFire.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      sound.ensureContext();
+
+      // カットシーン中はSHOTボタンでもセリフ送り可能
+      if (
+        (state.mode === "STORY_INTRO" ||
+          state.mode === "BOSS_INTRO" ||
+          state.mode === "BOSS_PHASE_CUTSCENE" ||
+          state.mode === "BOSS_DEFEAT" ||
+          state.mode === "ENDING") &&
+        hasActiveDialogue()
+      ) {
+        if (state.mode === "BOSS_PHASE_CUTSCENE" && state.phaseTimer > 0) return;
+        advanceDialogue(true);
+        return;
+      }
+      if (state.mode === "TITLE" || state.mode === "ALL_CLEAR") {
+        handleStartOrRetry();
+        return;
+      }
+
+      firePointerId = e.pointerId;
+      input.shootTouch = true;
+      btnTouchFire.classList.add("pressed");
+      try {
+        btnTouchFire.setPointerCapture(e.pointerId);
+      } catch (_) {}
+    });
+
+    btnTouchFire.addEventListener("pointerup", (e) => {
+      if (e.pointerId !== firePointerId) return;
+      e.preventDefault();
+      releaseFire();
+    });
+
+    btnTouchFire.addEventListener("pointercancel", (e) => {
+      if (e.pointerId !== firePointerId) return;
+      releaseFire();
+    });
+  }
+
+  if (btnTouchAuto) {
+    btnTouchAuto.addEventListener("click", (e) => {
+      e.stopPropagation();
+      btnTouchAuto.blur();
+      sound.ensureContext();
+      input.autoFire = !input.autoFire;
+      btnTouchAuto.textContent = input.autoFire ? "AUTO: ON" : "AUTO: OFF";
+      btnTouchAuto.classList.toggle("active", input.autoFire);
+    });
+  }
 })();

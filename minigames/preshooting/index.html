@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>STAR BLASTER - CALDERA CHRONICLES (STAGE 1-4)</title>
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -50,7 +50,7 @@
           <div id="centerDialogueBox" class="center-dialogue-box hidden" aria-live="polite">
             <div class="dialogue-top">
               <span id="centerDialogueSpeaker" class="dialogue-speaker"></span>
-              <span id="centerDialoguePrompt" class="dialogue-prompt">▼ SPACE / ENTER / クリックで次へ</span>
+              <span id="centerDialoguePrompt" class="dialogue-prompt">▼ タップ / SPACE / ENTER で次へ</span>
             </div>
             <div id="centerDialogueText" class="dialogue-text"></div>
           </div>
@@ -96,6 +96,19 @@
           <div class="side-controls-row"><kbd>P</kbd> / <kbd>Esc</kbd>：ポーズ（ポーズ中 <kbd>R</kbd> リトライ）</div>
         </div>
       </aside>
+
+      <div id="touchControls" class="touch-controls" aria-label="スマホ操作パッド">
+        <div id="touchStickArea" class="touch-stick-area">
+          <div class="touch-stick-base">
+            <div id="touchStickKnob" class="touch-stick-knob"></div>
+          </div>
+          <span class="touch-label">MOVE</span>
+        </div>
+        <div class="touch-action-group">
+          <button id="btnTouchAuto" type="button" class="touch-sub-btn">AUTO: OFF</button>
+          <button id="btnTouchFire" type="button" class="touch-fire-btn">SHOT</button>
+        </div>
+      </div>
     </section>
 
     <section class="info-grid">
@@ -106,6 +119,7 @@
           <li><kbd>Enter</kbd> または <strong>左クリック</strong>：ショット（フルオート連続15発 → 0.5秒クールダウン）</li>
           <li><kbd>Space</kbd> / <kbd>F</kbd> / <strong>右クリック</strong>：セリフ送り（戦闘前・撃破後はキー送り、戦闘中は自動消去）</li>
           <li><kbd>P</kbd> / <kbd>Esc</kbd>：一時停止（ポーズ中に <kbd>R</kbd> キーでリトライ）</li>
+          <li><strong>スマホ操作</strong>：左スティックまたは画面ドラッグで移動 ／ 右の <strong>SHOT</strong>・<strong>AUTO</strong> ボタンで射撃 ／ 画面タップでセリフ送り</li>
         </ul>
       </div>
     </section>
