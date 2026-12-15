@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STAR BLASTER - CALDERA CHRONICLES (STAGE 1-4)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="title-block">
+        <h1 class="title">
+          <span class="badge-dot"></span>
+          STAR BLASTER
+          <span id="stageTag" class="stage-tag">PROLOGUE</span>
+        </h1>
+      </div>
+
+      <div class="toolbar">
+        <button id="btnBgm" type="button" class="tool-btn">🎵 BGM: ON</button>
+        <label class="volume-control" title="BGM音量">
+          <span>音量</span>
+          <input id="bgmVolume" type="range" min="0" max="100" value="15" />
+        </label>
+        <button id="btnSound" type="button" class="tool-btn">🔊 効果音: ON</button>
+        <button id="btnCrt" type="button" class="tool-btn">📺 走査線: ON</button>
+        <button id="btnPause" type="button" class="tool-btn">⏸ ポーズ</button>
+      </div>
+    </header>
+
+    <section class="cabinet">
+      <div class="stage-column">
+        <div id="chargeBanner" class="charge-banner hidden" aria-live="polite">
+          <div class="charge-header">
+            <span id="chargeTitle" class="charge-title">雨の残響　チャージ時間</span>
+            <span id="chargeClock" class="charge-clock">01:30</span>
+          </div>
+          <div class="charge-meta">
+            <div class="charge-bar-bg">
+              <div id="chargeBarFill" class="charge-bar-fill"></div>
+            </div>
+            <span id="towerCount" class="tower-count">⚡×4</span>
+          </div>
+        </div>
+
+        <div class="screen-frame">
+          <canvas id="gameCanvas" width="256" height="240" tabindex="0" aria-label="2Dシューティングゲーム画面"></canvas>
+          <div id="skillBanner" class="skill-banner hidden" aria-live="polite"></div>
+          <div id="centerDialogueBox" class="center-dialogue-box hidden" aria-live="polite">
+            <div class="dialogue-top">
+              <span id="centerDialogueSpeaker" class="dialogue-speaker"></span>
+              <span id="centerDialoguePrompt" class="dialogue-prompt">▼ SPACE / ENTER / クリックで次へ</span>
+            </div>
+            <div id="centerDialogueText" class="dialogue-text"></div>
+          </div>
+          <div id="pauseMenu" class="pause-menu hidden" aria-label="ポーズメニュー">
+            <button id="btnResumeGame" type="button" class="pause-btn resume">▶ 続ける</button>
+            <button id="btnRetryStage" type="button" class="pause-btn retry">↻ リトライ [R]</button>
+            <button id="btnBackToTitle" type="button" class="pause-btn back">⟲ 始めに戻る</button>
+          </div>
+          <div id="gameOverMenu" class="pause-menu gameover-menu hidden" aria-label="ゲームオーバーメニュー">
+            <button id="btnGameOverRetry" type="button" class="pause-btn retry">↻ リトライ</button>
+            <button id="btnGameOverMenu" type="button" class="pause-btn back">⟲ メニューに戻る</button>
+          </div>
+          <div id="titleStageSelect" class="title-stage-select">
+            <button id="btnSkipStage1" type="button" class="stage-skip-btn st1">▶ ST1</button>
+            <button id="btnSkipStage2" type="button" class="stage-skip-btn st2">▶ ST2</button>
+            <button id="btnSkipStage3" type="button" class="stage-skip-btn st3">▶ ST3</button>
+            <button id="btnSkipStage4" type="button" class="stage-skip-btn st4">★ FINAL</button>
+          </div>
+          <div id="crtOverlay" class="crt-overlay"></div>
+        </div>
+      </div>
+
+      <aside class="side-panel" aria-label="戦闘セリフログ">
+        <div class="dialogue-dock" aria-live="polite">
+          <div id="battleDialogueBox" class="dialogue-box hidden">
+            <div class="dialogue-top">
+              <span id="battleDialogueSpeaker" class="dialogue-speaker"></span>
+              <span class="dialogue-badge">BATTLE LOG</span>
+            </div>
+            <div id="battleDialogueText" class="dialogue-text"></div>
+          </div>
+          <div id="dialogueIdle" class="dialogue-idle">
+            <span>COMMS READY</span>
+            <span class="idle-hint">戦闘中のセリフ・ヒントがここに表示されます</span>
+          </div>
+        </div>
+
+        <div class="side-controls">
+          <div class="side-controls-title">CONTROLS</div>
+          <div class="side-controls-row"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移動（下25%）</div>
+          <div class="side-controls-row"><kbd>Enter</kbd> / 左クリック：射撃</div>
+          <div class="side-controls-row"><kbd>Space</kbd> / <kbd>F</kbd> / 右クリック：セリフ送り</div>
+          <div class="side-controls-row"><kbd>P</kbd> / <kbd>Esc</kbd>：ポーズ（ポーズ中 <kbd>R</kbd> リトライ）</div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="info-grid">
+      <div class="info-card">
+        <h2>操作方法</h2>
+        <ul>
+          <li><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>：自機の移動（横100% / 縦は下から25%）</li>
+          <li><kbd>Enter</kbd> または <strong>左クリック</strong>：ショット（フルオート連続15発 → 0.5秒クールダウン）</li>
+          <li><kbd>Space</kbd> / <kbd>F</kbd> / <strong>右クリック</strong>：セリフ送り（戦闘前・撃破後はキー送り、戦闘中は自動消去）</li>
+          <li><kbd>P</kbd> / <kbd>Esc</kbd>：一時停止（ポーズ中に <kbd>R</kbd> キーでリトライ）</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>

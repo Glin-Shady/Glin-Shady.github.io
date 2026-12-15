@@ -1,0 +1,664 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: #0e1018;
+  color: #eef2ff;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.container {
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: 6px 12px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.badge-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: #3cbcfc;
+  box-shadow: 0 0 8px rgba(60, 188, 252, 0.7);
+}
+
+.stage-tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #1a1f30;
+  border: 1px solid #2e3754;
+  color: #a5b4fc;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.volume-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: #cbd5e1;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: #171b29;
+  border: 1px solid #2e3754;
+}
+
+.volume-control input[type="range"] {
+  width: 68px;
+  accent-color: #3cbcfc;
+  cursor: pointer;
+}
+
+.tool-btn {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #171b29;
+  color: #e2e8f0;
+  border: 1px solid #2e3754;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.tool-btn:hover {
+  background: #22283d;
+  border-color: #475580;
+}
+
+.cabinet {
+  background: #151926;
+  border: 1px solid #29314a;
+  border-radius: 12px;
+  padding: 8px 12px 10px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 12px;
+}
+
+.stage-column {
+  grid-column: 2;
+  justify-self: center;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: min(860px, calc((100vh - 134px) * 256 / 240), calc(100vw - 380px));
+  min-width: 360px;
+}
+
+.screen-frame {
+  position: relative;
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid #2f3a59;
+  background: #000000;
+  cursor: crosshair;
+}
+
+/* 中央ゲーム画面の右横に配置する独立HUDパネル（セリフ欄を右真ん中に配置） */
+.side-panel {
+  grid-column: 3;
+  justify-self: start;
+  width: 100%;
+  max-width: 280px;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* フィールドに一切被らない独立セリフウィンドウ（右真ん中に目立つ配置） */
+.dialogue-dock {
+  width: 100%;
+  min-height: 156px;
+  margin: auto 0;
+  display: flex;
+  align-items: stretch;
+}
+
+.dialogue-idle {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  background: #090c16;
+  border: 2px solid #26304d;
+  border-radius: 6px;
+  padding: 12px 14px;
+  color: #64748b;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.idle-hint {
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #64748b;
+  letter-spacing: 0.02em;
+}
+
+.side-controls {
+  margin-top: 0;
+  background: #0d111d;
+  border: 1px solid #242d47;
+  border-radius: 6px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+.side-controls-title {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #3cbcfc;
+  margin-bottom: 2px;
+}
+
+.side-controls-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  line-height: 1.35;
+}
+
+canvas#gameCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 256 / 240;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  background: #000000;
+  outline: none;
+  touch-action: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* 必殺技チャージ警告バー（ゲームフィールドのすぐ上に固定枠を確保し、表示切替で画面がずれないようにする） */
+.charge-banner {
+  width: 100%;
+  pointer-events: none;
+  background: rgba(24, 8, 16, 0.96);
+  border: 2px solid #f83800;
+  border-radius: 6px;
+  padding: 4px 10px;
+}
+
+.charge-banner.hidden {
+  display: block !important;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.charge-banner.imperial {
+  background: rgba(28, 14, 6, 0.96);
+  border-color: #f8d878;
+}
+
+.charge-banner.imperial .charge-title {
+  color: #fca044;
+}
+
+.charge-banner.imperial .charge-bar-fill {
+  background: linear-gradient(90deg, #f8d878, #f83800, #f878f8);
+}
+
+.charge-banner.imperial .tower-count {
+  color: #f8d878;
+}
+
+/* 30秒ごとの節目点滅 */
+.charge-banner.milestone-blink {
+  animation: chargeMilestoneBlink 0.42s ease-in-out infinite alternate;
+}
+
+@keyframes chargeMilestoneBlink {
+  0% {
+    border-color: #f8d878;
+    box-shadow: 0 0 0 rgba(248, 216, 120, 0);
+  }
+  100% {
+    border-color: #ffffff;
+    box-shadow: 0 0 14px rgba(255, 240, 180, 0.72);
+    background: rgba(54, 34, 14, 0.98);
+  }
+}
+
+/* 残り30秒以下：赤く点滅し続ける危険警告 */
+.charge-banner.danger-blink,
+.charge-banner.imperial.danger-blink {
+  animation: chargeDangerBlink 0.46s ease-in-out infinite alternate;
+}
+
+.charge-banner.danger-blink .charge-title,
+.charge-banner.danger-blink .charge-clock {
+  color: #ff4d4d;
+}
+
+.charge-banner.danger-blink .charge-bar-fill {
+  background: linear-gradient(90deg, #ff6b4a, #f83800, #ff1e1e);
+}
+
+@keyframes chargeDangerBlink {
+  0% {
+    border-color: #991b1b;
+    background: rgba(30, 8, 12, 0.96);
+    box-shadow: 0 0 0 rgba(248, 56, 0, 0);
+  }
+  100% {
+    border-color: #ff2e2e;
+    background: rgba(78, 10, 14, 0.98);
+    box-shadow: 0 0 16px rgba(255, 46, 46, 0.8);
+  }
+}
+
+.charge-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.charge-title {
+  color: #f8d878;
+  letter-spacing: 0.04em;
+}
+
+.charge-clock {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: #ff6b4a;
+  font-size: 0.98rem;
+}
+
+.charge-meta {
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.charge-bar-bg {
+  flex: 1;
+  height: 8px;
+  background: #2b1218;
+  border: 1px solid #7f1d1d;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.charge-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #f8d878, #fca044, #f83800);
+}
+
+.tower-count {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #3cbcfc;
+  white-space: nowrap;
+}
+
+/* 戦闘中の攻撃セリフ枠（フィールド外・上部に独立配置） */
+.dialogue-box {
+  width: 100%;
+  pointer-events: none;
+  background: #070a16;
+  border: 2px solid #fcfcfc;
+  box-shadow: 0 0 0 2px #000000;
+  border-radius: 6px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.dialogue-badge {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #64748b;
+  letter-spacing: 0.08em;
+}
+
+/* ストーリー・登場・形態変化・撃破後のセリフ枠（画面中央に大きく表示） */
+.center-dialogue-box {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: 44%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  background: rgba(6, 9, 22, 0.94);
+  border: 2px solid #fcfcfc;
+  box-shadow: 0 0 0 2px #000000, 0 10px 26px rgba(0, 0, 0, 0.78);
+  border-radius: 6px;
+  padding: 12px 16px;
+  z-index: 8;
+}
+
+.dialogue-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 5px;
+}
+
+.dialogue-speaker {
+  font-size: 0.98rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #3cbcfc;
+}
+
+.dialogue-prompt {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #f8d878;
+  animation: blinkPrompt 0.95s steps(2, start) infinite;
+}
+
+@keyframes blinkPrompt {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.dialogue-text {
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.48;
+  color: #fcfcfc;
+}
+
+/* フィールド内・ボスHPバー直下に大きく表示される技名バナー */
+.skill-banner {
+  position: absolute;
+  left: 50%;
+  top: 18%;
+  transform: translateX(-50%);
+  max-width: 92%;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: rgba(6, 10, 24, 0.86);
+  border: 2px solid #3cbcfc;
+  color: #fcfcfc;
+  font-size: 1.18rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 5;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.6);
+}
+
+.crt-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.24) 3px,
+    rgba(0, 0, 0, 0.24) 4px
+  );
+}
+
+/* ポーズ画面・ゲームオーバー画面のメニューボタン */
+.pause-menu {
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 224px;
+  z-index: 9;
+}
+
+.gameover-menu {
+  top: 64%;
+  gap: 12px;
+}
+
+.pause-btn {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: rgba(8, 12, 24, 0.95);
+  border: 2px solid #fcfcfc;
+  color: #fcfcfc;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+  transition: transform 0.1s, background-color 0.15s;
+}
+
+.pause-btn.resume {
+  border-color: #3cbcfc;
+  color: #3cbcfc;
+}
+
+.pause-btn.retry {
+  border-color: #00e800;
+  color: #7dff7d;
+}
+
+.pause-btn.back {
+  border-color: #fca044;
+  color: #f8d878;
+}
+
+.pause-btn:hover {
+  background: rgba(28, 40, 72, 0.98);
+  transform: translateY(-1px);
+}
+
+.pause-btn:active {
+  transform: translateY(0);
+}
+
+/* タイトル画面専用 ステージスキップボタン */
+.title-stage-select {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  bottom: 4%;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  z-index: 7;
+}
+
+.stage-skip-btn {
+  flex: 1;
+  max-width: 145px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  padding: 8px 6px;
+  border-radius: 5px;
+  background: rgba(8, 12, 24, 0.92);
+  color: #fcfcfc;
+  border: 2px solid #3cbcfc;
+  cursor: pointer;
+  transition: transform 0.1s, background-color 0.15s;
+}
+
+.stage-skip-btn.st1 {
+  border-color: #3cbcfc;
+  color: #3cbcfc;
+}
+
+.stage-skip-btn.st2 {
+  border-color: #f8d878;
+  color: #f8d878;
+}
+
+.stage-skip-btn.st3 {
+  border-color: #f83800;
+  color: #fca044;
+}
+
+.stage-skip-btn.st4 {
+  border-color: #f878f8;
+  color: #f878f8;
+  background: rgba(28, 8, 36, 0.94);
+}
+
+.stage-skip-btn:hover {
+  background: rgba(30, 42, 74, 0.96);
+  transform: translateY(-1px);
+}
+
+.stage-skip-btn:active {
+  transform: translateY(0);
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.info-card {
+  background: #151926;
+  border: 1px solid #29314a;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 0.8rem;
+}
+
+.info-card h2 {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  color: #f8fafc;
+}
+
+.info-card ul {
+  margin: 0;
+  padding-left: 16px;
+  color: #94a3b8;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.info-card strong {
+  color: #f8fafc;
+}
+
+kbd {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #0e1018;
+  border: 1px solid #394466;
+  color: #f1f5f9;
+}
+
+/* 横幅が狭いウィンドウ（分割表示など）では上下レイアウト＋1画面収まり自動調整 */
+@media (max-width: 959px) {
+  .cabinet {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .side-panel {
+    width: 100%;
+    max-width: 640px;
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .dialogue-dock {
+    min-height: 70px;
+  }
+
+  .side-controls {
+    display: none;
+  }
+
+  .stage-column {
+    width: min(100%, 640px, calc((100vh - 220px) * 256 / 240));
+    min-width: 0;
+  }
+
+  .screen-frame {
+    width: 100%;
+    min-width: 0;
+  }
+}
