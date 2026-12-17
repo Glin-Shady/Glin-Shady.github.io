@@ -443,6 +443,18 @@ figure {
   margin-bottom: 2.5%;
 }
 
+.box3
+{
+  width: 70%;
+  border: groove medium rgb(100,100,250);
+  border-radius: 10px;
+  box-sizing: border-box;
+  height: 25rem;
+  margin: 0 auto;
+  margin-top: 2.5%;
+  margin-bottom: 2.5%;
+}
+
 .box12
 {
   width: 30rem;
@@ -506,6 +518,12 @@ figure {
     height: 16.8756rem;
 }
 
+.youtube3
+{
+    width: 95%;
+    height: 95%;
+}
+
 .rightbox
 {
   flex:1;
@@ -520,7 +538,7 @@ figure {
   scroll-margin-top: 15rem;
 }
 
-#glin1002songs, #hknsongs {
+#glin1002songs, #hknsongs, #vlogs, #blogs {
   scroll-margin-top: 7.5rem;
 }
 
@@ -595,9 +613,14 @@ figure {
   padding-top: 1.0rem;
 }
 
-  .box2, .box2_h
+  .box2, .box2_h, .box3
   {
     width: 95%;
+  }
+
+  .box3
+  {
+    height: 20%;
   }
 
   .meicon
